@@ -133,7 +133,6 @@ empresa_id,camara,rubro,url_ficha
 104,CAPEMISA,Construcción,https://capemisa.com.ar/socio/mega-s-r-l/
 105,CAPEMISA,Construcción,https://capemisa.com.ar/socio/molca-s-r-l/
 105,UIS,Ind. Varias,https://uis.com.ar/socios/molca-s-r-l/
-106,CAPEMISA,Construcción,https://capemisa.com.ar/socio/mp-mineria-positiva-s-r-l/
 107,CAPEMISA,Construcción,https://capemisa.com.ar/socio/neca-s-r-l/
 108,CAPEMISA,Construcción,https://capemisa.com.ar/socio/neobox-construccion-modular/
 108,CAPEMISA,Equipamiento,https://capemisa.com.ar/socio/neobox-construccion-modular/
@@ -318,6 +317,7 @@ empresa_id,camara,rubro,url_ficha
 258,CAPEMISA,Servicios,https://capemisa.com.ar/socio/agro-mix-s-r-l/
 259,CAPEMISA,Servicios,https://capemisa.com.ar/socio/airox-argentina-s-a-s/
 382,CAPEMISA,Servicios,https://capemisa.com.ar/socio/albiero-sistemas-de-seguridad/
+451,CAPEMISA,Servicios,https://capemisa.com.ar/socio/alchemia-tech-s-r-l/
 119,CAPEMISA,Servicios,https://capemisa.com.ar/socio/alto-andina-soluciones-modulares/
 260,CAPEMISA,Servicios,https://capemisa.com.ar/socio/amalgama-lithium-argentina-s-a-s/
 261,CAPEMISA,Servicios,https://capemisa.com.ar/socio/apana/
@@ -489,6 +489,7 @@ empresa_id,camara,rubro,url_ficha
 424,Parque Industrial Güemes,Metalmecánica y Equipamiento Industrial,
 425,Parque Industrial Güemes,Química y de Procesos,
 405,Parque Industrial Güemes,Agroindustria y Alimentación,
+106,CAPEMISA,Construcción,https://capemisa.com.ar/socio/mp-mineria-positiva-s-r-l/
 406,Parque Industrial Güemes,Metalmecánica y Equipamiento Industrial,
 426,Parque Industrial Güemes,Agroindustria y Alimentación,
 407,Parque Industrial Güemes,Construcción,

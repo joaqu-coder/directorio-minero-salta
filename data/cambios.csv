@@ -232,3 +232,14 @@ fecha,tipo,empresa_id,empresa_nombre,campo,valor_anterior,valor_nuevo
 2026-11-16 19:25:41,baja,156,FUTURA INGENIERIA Y CONSTRUCCION S.A.S.,,FUTURA INGENIERIA Y CONSTRUCCION S.A.S.,
 2026-11-16 19:25:41,baja,197,MAR ANDINO S.A.S.,,MAR ANDINO S.A.S.,
 2026-11-23 21:03:14,alta,152,ARKADE INGENERÍA S.R.L,reingreso,baja,activa
+2026-11-30 22:08:19,modificacion,108,NEOBOX CONSTRUCCION MODULAR,email,ventas@neobox.ar / iescudero@neobox.ar / gmateo@neobox.ar,ventas@neobox.ar / iescudero@neobox.ar / sjescudero@neobox.ar
+2026-11-30 22:08:19,modificacion,108,NEOBOX CONSTRUCCION MODULAR,contacto_nombre,Ing. Gonzalo Mateo / Ing. Ignacio Escudero,Ing. Ignacio Escudero / Ing. Santiago Escudero
+2026-11-30 22:08:19,modificacion,234,LABAC S.R.L.,direccion,Del Milagro 378 (4400) Salta,"Vicente Lopez 1096, Salta"
+2026-11-30 22:08:19,modificacion,234,LABAC S.R.L.,telefono,(0387) 4953137 / 155 910 111,(0387) 4316342 / 155 838 182
+2026-11-30 22:08:19,alta,451,ALCHEMIA TECH S.R.L.,,,
+2026-11-30 22:08:19,modificacion,450,MULTISERVICIOS MINEROS S.A.S.,actividad,Logística. Movimientos de suelo. Obras civiles.,"Servicios operativos para los sectores minero, industrial y de la construcción. Logística. Izajes. Movimiento de suelos. Obras civiles. Apoyo operativo para proyectos de infraestructura."
+2026-11-30 22:08:19,modificacion,450,MULTISERVICIOS MINEROS S.A.S.,direccion,"RN 51 S/N frente al Aeropuerto Martín Miguel de Güemes, Salta","RN S/N, frente al Aeropuerto Internacional Martín Miguel de Güemes, Salta. Ingreso por portón compartido con OBRAL."
+2026-11-30 22:08:19,modificacion,450,MULTISERVICIOS MINEROS S.A.S.,telefono,(0387) 156 832 954,(0387) 154 475 524
+2026-11-30 22:08:19,modificacion,450,MULTISERVICIOS MINEROS S.A.S.,email,estebancabanillas@msmineros.com,administracion@msmineros.com
+2026-11-30 22:08:19,modificacion,450,MULTISERVICIOS MINEROS S.A.S.,contacto_nombre,Esteban Cabanillas,Hernán González Pondal
+2026-11-30 22:08:19,baja,106,MP MINERÍA POSITIVA S.R.L.,,MP MINERÍA POSITIVA S.R.L.,
