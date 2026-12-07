@@ -243,3 +243,7 @@ fecha,tipo,empresa_id,empresa_nombre,campo,valor_anterior,valor_nuevo
 2026-11-30 22:08:19,modificacion,450,MULTISERVICIOS MINEROS S.A.S.,email,estebancabanillas@msmineros.com,administracion@msmineros.com
 2026-11-30 22:08:19,modificacion,450,MULTISERVICIOS MINEROS S.A.S.,contacto_nombre,Esteban Cabanillas,Hernán González Pondal
 2026-11-30 22:08:19,baja,106,MP MINERÍA POSITIVA S.R.L.,,MP MINERÍA POSITIVA S.R.L.,
+2026-12-07 22:38:30,modificacion,46,CATERING ANDINO,email,info@cateringandino.com.ar,info@cateringandino.com.ar / rrhh@cateringandino.com.ar
+2026-12-07 22:38:30,modificacion,186,FERRETERÍA GAY,instagram,https://www.instagram.com/ferreteriagay/,https://www.instagram.com/ferreteriagayok/
+2026-12-07 22:38:30,baja,99,INVLAC CONSTRUCCIONES S.R.L.,,INVLAC CONSTRUCCIONES S.R.L.,
+2026-12-07 22:38:30,baja,236,MED LAB SALTA S.R.L.,,MED LAB SALTA S.R.L.,

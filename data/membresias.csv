@@ -124,7 +124,6 @@ empresa_id,camara,rubro,url_ficha
 98,CAPEMISA,Construcción,https://capemisa.com.ar/socio/indasa-s-a/
 98,CAPEMISA,Ingeniería,https://capemisa.com.ar/socio/indasa-s-a/
 98,CAPEMISA,Servicios,https://capemisa.com.ar/socio/indasa-s-a/
-99,CAPEMISA,Construcción,https://capemisa.com.ar/socio/invlac-construcciones-s-r-l/
 100,CAPEMISA,Construcción,https://capemisa.com.ar/socio/juan-pedro-garin-construcciones-s-a/
 101,CAPEMISA,Construcción,https://capemisa.com.ar/socio/kajai-s-a/
 380,CAPEMISA,Construcción,https://capemisa.com.ar/socio/las-cortes-s-r-l/
@@ -288,7 +287,6 @@ empresa_id,camara,rubro,url_ficha
 233,CAPEMISA,Medicina,https://capemisa.com.ar/socio/farmacia-par/
 234,CAPEMISA,Medicina,https://capemisa.com.ar/socio/labac-s-r-l/
 235,CAPEMISA,Medicina,https://capemisa.com.ar/socio/labtec-s-r-l/
-236,CAPEMISA,Medicina,https://capemisa.com.ar/socio/med-lab-salta-s-r-l/
 237,CAPEMISA,Medicina,https://capemisa.com.ar/socio/medicina-ambulatoria-salta-s-r-l/
 238,CAPEMISA,Medicina,https://capemisa.com.ar/socio/prisma-salud/
 437,CAPEMISA,Medicina,https://capemisa.com.ar/socio/pulso-salud-argentina-s-a-s/
@@ -479,11 +477,13 @@ empresa_id,camara,rubro,url_ficha
 343,UIS,Ind. Agroindustrias y Alimentos,https://uis.com.ar/socios/hijos-de-salvador-munoz-srl/
 278,CAPEMISA,Servicios,https://capemisa.com.ar/socio/hotel-alejandro-i/
 194,CAPEMISA,Insumos,https://capemisa.com.ar/socio/ingenieria-electrica-s-a-s/
+99,CAPEMISA,Construcción,https://capemisa.com.ar/socio/invlac-construcciones-s-r-l/
 403,Parque Industrial Güemes,Agroindustria y Alimentación,
 422,Parque Industrial Güemes,Minera y Litio,
 404,Parque Industrial Güemes,Logística y abastecimiento industrial,
 197,CAPEMISA,Insumos,https://capemisa.com.ar/socio/mar-andino-s-a-s/
 197,CAPEMISA,Servicios,https://capemisa.com.ar/socio/mar-andino-s-a-s/
+236,CAPEMISA,Medicina,https://capemisa.com.ar/socio/med-lab-salta-s-r-l/
 286,CAPEMISA,Servicios,https://capemisa.com.ar/socio/metalnor-s-r-l/
 423,Parque Industrial Güemes,Agroindustria y Alimentación,
 424,Parque Industrial Güemes,Metalmecánica y Equipamiento Industrial,
