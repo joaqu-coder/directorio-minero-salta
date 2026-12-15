@@ -247,3 +247,13 @@ fecha,tipo,empresa_id,empresa_nombre,campo,valor_anterior,valor_nuevo
 2026-12-07 22:38:30,modificacion,186,FERRETERÍA GAY,instagram,https://www.instagram.com/ferreteriagay/,https://www.instagram.com/ferreteriagayok/
 2026-12-07 22:38:30,baja,99,INVLAC CONSTRUCCIONES S.R.L.,,INVLAC CONSTRUCCIONES S.R.L.,
 2026-12-07 22:38:30,baja,236,MED LAB SALTA S.R.L.,,MED LAB SALTA S.R.L.,
+2026-12-15 06:14:39,nuevo_rubro,87,3A S.R.L.,membresia,,CAPEMISA / Ingeniería
+2026-12-15 06:14:39,modificacion,384,INGENIERÍA ELÉCTRICA SALTA S.A.S.,instagram,https://instagram.com/ingenieriaelectricasalta/,https://www.instagram.com/ingenieriaelectricasalta/
+2026-12-15 06:14:39,modificacion,205,YPF SA,telefono,(387) 6135240,(0297) 505 2517
+2026-12-15 06:14:39,modificacion,205,YPF SA,email,nicolas.pinika@ypf.com,german.stocker@ypf.com
+2026-12-15 06:14:39,modificacion,205,YPF SA,contacto_nombre,Nicolas Pinika,Germán Stocker
+2026-12-15 06:14:39,alta,236,MED LAB SALTA S.R.L.,reingreso,baja,activa
+2026-12-15 06:14:39,modificacion,251,JCI SEGURIDAD S.A.S.,instagram,https://instagram.com/jciseguridadprivada,https://www.instagram.com/jciseguridadprivada/
+2026-12-15 06:14:39,nuevo_rubro,150,AMINCO S.R.L.,membresia,,CAPEMISA / Servicios
+2026-12-15 06:14:39,modificacion,306,SG SERVICIOS GEOLÓGICOS,email,joaquingarcia@sgserviciogeologicos.com / administracion@sgserviciosgeologicos.com,joaquingarcia@sgserviciosgeologicos.com / administracion@sgserviciosgeologicos.com
+2026-12-15 06:14:39,baja,128,DESSIN S.R.L.,,DESSIN S.R.L.,

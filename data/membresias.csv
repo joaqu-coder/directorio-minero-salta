@@ -107,7 +107,6 @@ empresa_id,camara,rubro,url_ficha
 379,CAPEMISA,Consultoría,https://capemisa.com.ar/socio/sumaq-solutions-s-a-s/
 85,CAPEMISA,Consultoría,https://capemisa.com.ar/socio/tuareg-s-r-l/
 86,CAPEMISA,Consultoría,https://capemisa.com.ar/socio/xi-latam-s-a-s/
-87,CAPEMISA,Construcción,https://capemisa.com.ar/socio/3a-s-r-l/
 88,CAPEMISA,Construcción,https://capemisa.com.ar/socio/ancris-s-r-l/
 89,CAPEMISA,Construcción,https://capemisa.com.ar/socio/bbc-mineria-s-a/
 90,CAPEMISA,Construcción,https://capemisa.com.ar/socio/beton-s-r-l/
@@ -165,7 +164,6 @@ empresa_id,camara,rubro,url_ficha
 126,CAPEMISA,Equipamiento,https://capemisa.com.ar/socio/compania-mercantil-agricola-e-industrial-s-a/
 127,CAPEMISA,Equipamiento,https://capemisa.com.ar/socio/david-maquinarias/
 389,CAPEMISA,Equipamiento,https://capemisa.com.ar/socio/denki-ingenieria-s-r-l/
-128,CAPEMISA,Equipamiento,https://capemisa.com.ar/socio/dessin-s-r-l/
 129,CAPEMISA,Equipamiento,https://capemisa.com.ar/socio/dm-noa-s-r-l/
 129,CAPEMISA,Insumos,https://capemisa.com.ar/socio/dm-noa-s-r-l/
 130,CAPEMISA,Equipamiento,https://capemisa.com.ar/socio/escape-libre/
@@ -192,10 +190,10 @@ empresa_id,camara,rubro,url_ficha
 145,CAPEMISA,Geomembrana,https://capemisa.com.ar/socio/geosinteticos-ingenieria-y-obras-s-a/
 145,CAPEMISA,Ingeniería,https://capemisa.com.ar/socio/geosinteticos-ingenieria-y-obras-s-a/
 146,CAPEMISA,Geomembrana,https://capemisa.com.ar/socio/isg-s-a-s/
+87,CAPEMISA,Ingeniería,https://capemisa.com.ar/socio/3a-s-r-l/
 147,CAPEMISA,Ingeniería,https://capemisa.com.ar/socio/abengu-s-a-s/
 148,CAPEMISA,Ingeniería,https://capemisa.com.ar/socio/af-ingenieria-s-r-l/
 149,CAPEMISA,Ingeniería,https://capemisa.com.ar/socio/agi-construcciones-s-r-l/
-150,CAPEMISA,Ingeniería,https://capemisa.com.ar/socio/aminco-s-r-l/
 151,CAPEMISA,Ingeniería,https://capemisa.com.ar/socio/ams-trading-consulting-group-s-r-l/
 152,CAPEMISA,Ingeniería,https://capemisa.com.ar/socio/arkade-ingeneria-s-r-l/
 153,CAPEMISA,Ingeniería,https://capemisa.com.ar/socio/ciclos-ingenieria-s-r-l/
@@ -287,6 +285,7 @@ empresa_id,camara,rubro,url_ficha
 233,CAPEMISA,Medicina,https://capemisa.com.ar/socio/farmacia-par/
 234,CAPEMISA,Medicina,https://capemisa.com.ar/socio/labac-s-r-l/
 235,CAPEMISA,Medicina,https://capemisa.com.ar/socio/labtec-s-r-l/
+236,CAPEMISA,Medicina,https://capemisa.com.ar/socio/med-lab-salta-s-r-l/
 237,CAPEMISA,Medicina,https://capemisa.com.ar/socio/medicina-ambulatoria-salta-s-r-l/
 238,CAPEMISA,Medicina,https://capemisa.com.ar/socio/prisma-salud/
 437,CAPEMISA,Medicina,https://capemisa.com.ar/socio/pulso-salud-argentina-s-a-s/
@@ -318,6 +317,7 @@ empresa_id,camara,rubro,url_ficha
 451,CAPEMISA,Servicios,https://capemisa.com.ar/socio/alchemia-tech-s-r-l/
 119,CAPEMISA,Servicios,https://capemisa.com.ar/socio/alto-andina-soluciones-modulares/
 260,CAPEMISA,Servicios,https://capemisa.com.ar/socio/amalgama-lithium-argentina-s-a-s/
+150,CAPEMISA,Servicios,https://capemisa.com.ar/socio/aminco-s-r-l/
 261,CAPEMISA,Servicios,https://capemisa.com.ar/socio/apana/
 440,CAPEMISA,Servicios,https://capemisa.com.ar/socio/barroso-maria-carolina/
 263,CAPEMISA,Servicios,https://capemisa.com.ar/socio/blg-translations/
@@ -461,6 +461,7 @@ empresa_id,camara,rubro,url_ficha
 416,Parque Industrial Güemes,Logística y abastecimiento industrial,
 182,CAPEMISA,Insumos,https://capemisa.com.ar/socio/crausaz-s-r-l/
 396,Parque Industrial Güemes,Metalmecánica y Equipamiento Industrial,
+128,CAPEMISA,Equipamiento,https://capemisa.com.ar/socio/dessin-s-r-l/
 417,Parque Industrial Güemes,Metalmecánica y Equipamiento Industrial,
 398,Parque Industrial Güemes,Metalmecánica y Equipamiento Industrial,
 399,Parque Industrial Güemes,Metalmecánica y Equipamiento Industrial,
@@ -483,7 +484,6 @@ empresa_id,camara,rubro,url_ficha
 404,Parque Industrial Güemes,Logística y abastecimiento industrial,
 197,CAPEMISA,Insumos,https://capemisa.com.ar/socio/mar-andino-s-a-s/
 197,CAPEMISA,Servicios,https://capemisa.com.ar/socio/mar-andino-s-a-s/
-236,CAPEMISA,Medicina,https://capemisa.com.ar/socio/med-lab-salta-s-r-l/
 286,CAPEMISA,Servicios,https://capemisa.com.ar/socio/metalnor-s-r-l/
 423,Parque Industrial Güemes,Agroindustria y Alimentación,
 424,Parque Industrial Güemes,Metalmecánica y Equipamiento Industrial,
