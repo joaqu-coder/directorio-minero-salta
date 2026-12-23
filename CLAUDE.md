@@ -183,8 +183,8 @@ Cada run semanal: scrape → diff contra CSVs por `nombre_norm` (altas / bajas /
 Single-file `index.html`. Sin dependencias externas salvo Google Fonts (Roboto).
 
 - **Lista** (vista por defecto): agrupada por letra con índice A–Z; fila con logo, nombre, actividad, rubro · cámara y botón para llamar.
-- **Mosaico** (vista alternativa, se recuerda en localStorage): 3 logos por fila con el nombre debajo. Mismo HTML que la lista; cambia solo el CSS (`#lista[data-vista]`).
-- **Logos**: en gris, encuadrados en el navegador (`encuadrar()`) para que todos ocupen un área pareja. Sin logo → iniciales. Requiere `data/logos_ajuste.json` en el deploy.
+- **Mosaico** (vista alternativa, se recuerda en localStorage): 3 logos por fila, sin nombres; las empresas sin logo muestran su nombre en lugar del logo. Mismo HTML que la lista; cambia solo el CSS (`#lista[data-vista]`).
+- **Logos**: en gris, encuadrados en el navegador (`encuadrar()`) para que todos ocupen un área pareja. Sin logo → iniciales (en el mosaico, el nombre). Requiere `data/logos_ajuste.json` en el deploy.
 - **Ficha** (hoja inferior en celular): acciones Llamar / Email / Web / Mapa, datos (los vacíos no se muestran), redes, contacto, membresías, historial de cambios.
 - **Teléfonos**: `telefonos()` separa los números de un mismo campo; cada enlace `tel:` marca uno solo.
 - **Buscador**: input único (nombre, actividad, rubro, representante) + pestañas por cámara + selector de rubro.

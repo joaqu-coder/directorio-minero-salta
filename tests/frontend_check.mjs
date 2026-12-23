@@ -97,6 +97,15 @@ try {
     await page.reload(); await page.waitForSelector('.card');
     check(await page.getAttribute('#lista', 'data-vista') === 'mosaico', 'recuerda la vista mosaico');
     await page.waitForFunction(() => document.querySelector('.logo-box img') && !document.querySelector('.logo-box img').classList.contains('midiendo'));
+    const mos = await page.evaluate(() => {
+      const ve = (c, sel) => { const x = c.querySelector(sel); return !!x && x.getBoundingClientRect().width > 2; };
+      const cs = [...document.querySelectorAll('.card')];
+      const sin = cs.filter(c => c.querySelector('.logo-ini'));
+      return { textos: cs.filter(c => ve(c, '.card-texto')).length, sin: sin.length,
+        conNombre: sin.filter(c => ve(c, '.logo-nombre') && !ve(c, '.logo-ini')).length };
+    });
+    check(mos.textos === 0, `mosaico sin nombres bajo los logos (visibles: ${mos.textos})`);
+    check(mos.sin > 0 && mos.conNombre === mos.sin, `mosaico: empresas sin logo muestran el nombre (${mos.conNombre} de ${mos.sin})`);
     const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     check(over <= 0, `mosaico sin scroll horizontal (exceso ${over}px)`);
     await ctx.close();
