@@ -38,6 +38,7 @@ jobs:
           cp icon.svg dist/
           cp sw.js dist/
           cp data/empresas.json dist/data/
+          cp data/logos_ajuste.json dist/data/
           cp -r data/logos dist/data/
           HASH=$(git rev-parse --short HEAD)
           sed -i -E "s/const CACHE = 'dir-[^']+'/const CACHE = 'dir-$HASH'/" dist/sw.js

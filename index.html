@@ -17,251 +17,256 @@
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#ffffff; --surface:#f4f5f7; --surface2:#eceef2; --border:#dfe3ea;
-  --text:#111318; --muted:#5b6374; --accent:#b7791f;
-  --cms:#e8762d; --capemisa:#4d8fe8; --uis:#d64545;
-  --radius:14px;
+  --bg:#ffffff; --surface:#f1f3f5; --surface2:#f7f8f9; --border:#e3e6eb; --border2:#c9ced6;
+  --text:#14171c; --text2:#4a515e; --muted:#5a6270; --accent:#0b5d6b; --danger:#b3261e;
+  --radius:10px; --ancho:1100px;
+  --titulo:56px;  /* alto de la fila del título: se va al scrollear, buscador y cámaras quedan fijos */
+  --pegado:95px;  /* alto de lo que queda fijo arriba */
   color-scheme:light; /* fija tema claro: el SO en oscuro no oscurece controles nativos */
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scrollbar-gutter:stable}
+html{scrollbar-gutter:stable;-webkit-text-size-adjust:100%}
 body{
   background:var(--bg); color:var(--text);
-  font-family:'Roboto',Helvetica,Arial,sans-serif; font-size:15px; line-height:1.5;
+  font-family:'Roboto',Helvetica,Arial,sans-serif; font-size:15px; line-height:1.35;
   -webkit-font-smoothing:antialiased;
 }
-.mono{font-family:'Roboto',Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums}
+.mono{font-variant-numeric:tabular-nums}
 a{color:var(--accent);text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--text);outline-offset:-2px;border-radius:6px}
+[hidden]{display:none !important}
 
-/* ---------- navbar ---------- */
+/* ---------- encabezado: título, buscador y cámaras ---------- */
 header{
-  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);
-  backdrop-filter:blur(12px);border-bottom:1px solid var(--border);
+  position:sticky;top:calc(-1 * var(--titulo));z-index:50;background:var(--bg);
+  border-bottom:1px solid var(--border);
 }
-.nav{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
-.brand{font-weight:800;font-size:17px;letter-spacing:-.02em;white-space:nowrap}
-.brand small{display:block;font-size:10px;font-weight:600;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
-.nav-spacer{flex:1}
-.icon-btn{
-  position:relative;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;
-  border:1px solid var(--border);background:var(--surface);color:var(--muted);flex:none;
-}
-.icon-btn:hover{color:var(--text)}
-.icon-btn svg{width:18px;height:18px}
+.nav,.controles{max-width:var(--ancho);margin:0 auto;padding:0 16px}
+.nav{height:var(--titulo);padding-top:8px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:700;font-size:26px;letter-spacing:-.02em}
+.nav-acciones{display:flex;margin-right:-12px}
+.icon-btn{position:relative;width:44px;height:44px;display:grid;place-items:center;flex:none}
+.icon-btn svg{width:21px;height:21px}
 #badgeNovedades{
-  position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;padding:0 4px;
-  background:var(--accent);color:#000;border-radius:9px;font-size:10px;font-weight:800;
-  display:none;place-items:center;line-height:17px;
+  position:absolute;top:3px;right:1px;min-width:18px;height:18px;padding:0 4px;
+  background:var(--accent);color:#fff;border-radius:9px;font-size:11px;font-weight:700;
+  display:none;place-items:center;line-height:18px;
 }
+.search-wrap{position:relative;padding-top:4px}
+.search-wrap svg{position:absolute;left:13px;top:18px;width:18px;height:18px;color:var(--muted)}
+#buscador{
+  width:100%;height:46px;padding:0 44px 0 40px;background:var(--surface);border:0;
+  border-radius:var(--radius);color:var(--text);font:inherit;font-size:16px;appearance:none;
+}
+#buscador::placeholder{color:var(--muted);opacity:1}
+#buscador::-webkit-search-cancel-button{display:none}
+#limpiar{position:absolute;right:0;top:5px;width:44px;height:44px;color:var(--muted);display:none}
+.chips{display:flex;justify-content:space-between;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:44px;padding:0 4px;font-size:14px;font-weight:500;color:var(--muted);white-space:nowrap}
+.chip .count{font-weight:400}
+.chip.activo{color:var(--text);box-shadow:inset 0 -3px 0 var(--text)}
+@media(min-width:700px){.chips{justify-content:flex-start;gap:28px}}
 
 /* ---------- banner de novedades ---------- */
 #bannerNovedades{
-  max-width:1100px;margin:0 auto;padding:12px 16px;background:linear-gradient(135deg, rgba(232,163,61,.08) 0%, rgba(77,143,232,.08) 100%);
-  border-bottom:1px solid var(--border);display:none;gap:12px;align-items:center;font-size:13px;
+  max-width:var(--ancho);margin:0 auto;padding:4px 4px 4px 16px;background:var(--surface2);
+  display:none;gap:12px;align-items:center;font-size:14px;
 }
-#bannerNovedades.visible{display:flex}
-#bannerNovedades .emoji{font-size:18px}
 #bannerNovedades .info{flex:1}
-#bannerNovedades .info strong{color:var(--accent)}
-#bannerNovedades .cerrar-banner{padding:4px 8px;color:var(--muted);font-size:18px;line-height:1}
-#bannerNovedades .cerrar-banner:hover{color:var(--text)}
+#bannerNovedades .info a{font-weight:500;text-decoration:underline;text-underline-offset:2px}
+#bannerNovedades .cerrar-banner{width:44px;height:44px;color:var(--muted);font-size:16px}
 
-/* ---------- buscador + filtros ---------- */
-.controles{max-width:1100px;margin:0 auto;padding:14px 16px 4px}
-.search-wrap{position:relative}
-.search-wrap svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted)}
-#buscador{
-  width:100%;padding:11px 38px;background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--radius);color:var(--text);font:inherit;outline:none;
+/* ---------- rubro, contador y vista ---------- */
+.barra{max-width:var(--ancho);margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:12px}
+.rubro{position:relative;flex:1;min-width:0;max-width:360px}
+#rubro{
+  width:100%;height:44px;padding:0 34px 0 13px;border:1px solid var(--border2);border-radius:var(--radius);
+  background:var(--bg);color:var(--text);font:inherit;font-size:14px;appearance:none;text-overflow:ellipsis;
 }
-#buscador:focus{border-color:#3a4357}
-#limpiar{position:absolute;right:6px;top:50%;transform:translateY(-50%);padding:6px 8px;color:var(--muted);display:none}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 6px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{
-  flex:none;padding:5px 12px;border-radius:99px;border:1px solid var(--border);
-  background:var(--surface);color:var(--muted);font-size:12.5px;font-weight:600;white-space:nowrap;
-}
-.chip.activo{color:var(--text);border-color:var(--accent);background:rgba(232,163,61,.1)}
-.chip[data-camara="CMS"].activo{border-color:var(--cms);background:rgba(232,118,45,.12)}
-.chip[data-camara="CAPEMISA"].activo{border-color:var(--capemisa);background:rgba(77,143,232,.12)}
-.chip[data-camara="UIS"].activo{border-color:var(--uis);background:rgba(214,69,69,.12)}
-.chip svg{width:14px;height:14px;margin-right:4px;vertical-align:-2px}
-#contador{max-width:1100px;margin:0 auto;padding:2px 16px;font-size:12px;color:var(--muted)}
+.rubro svg{position:absolute;right:12px;top:14px;width:16px;height:16px;pointer-events:none}
+#contador{margin-left:auto;font-size:13px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.vistas{display:flex;flex:none;border-radius:var(--radius);background:var(--surface)}
+.vistas button{width:44px;height:44px;display:grid;place-items:center;border-radius:var(--radius);color:var(--muted)}
+.vistas button[aria-pressed="true"]{background:var(--text);color:#fff}
+.vistas svg{width:19px;height:19px}
 
-/* ---------- grilla de cards ---------- */
-#lista{
-  max-width:1100px;margin:0 auto;padding:10px 16px 60px;
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px;
+/* ---------- lista ---------- */
+/* Un solo HTML para las dos vistas: #lista[data-vista] decide cómo se acomoda. */
+#lista{max-width:var(--ancho);margin:0 auto;padding-bottom:40px;min-height:60vh}
+.grupo{scroll-margin-top:calc(var(--pegado) - 1px)}
+.letra{
+  position:sticky;top:var(--pegado);z-index:2;padding:5px 16px;background:var(--surface2);
+  font-size:13px;font-weight:700;color:var(--muted);
 }
-@media(min-width:700px){#lista{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}}
-.card{
-  background:transparent;border:none;border-radius:0;padding:0;
-  display:flex;flex-direction:column;gap:8px;cursor:pointer;
-  transition:opacity .15s;
-}
-.card:hover{opacity:.7}
-.logo-box{
-  width:100%;aspect-ratio:1;overflow:hidden;
-  background:transparent;display:grid;place-items:center;
-}
-.logo-box img{width:100%;height:100%;object-fit:contain;padding:8px;filter:grayscale(1) brightness(.88) contrast(1.12)}
+.card{display:flex;align-items:center;min-height:80px;padding:0 26px 0 16px}
+.card-abrir{flex:1;min-width:0;min-height:80px;display:flex;align-items:center;gap:14px;text-align:left}
+.card-texto{flex:1;min-width:0;display:block}
+.card-texto>span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card-texto .nombre{font-size:16px;font-weight:500}
+.card-texto .act{font-size:14px;color:var(--text2)}
+.card-texto .meta{margin-top:2px;font-size:12.5px;color:var(--muted)}
+.card-texto .solo-print{display:none}
+.card-tel{flex:none;width:44px;height:44px;display:grid;place-items:center;color:var(--accent)}
+.card-tel svg{width:21px;height:21px}
+.logo-box{position:relative;flex:none;width:72px;aspect-ratio:1;overflow:hidden;display:grid;place-items:center}
+.logo-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.logo-box img.midiendo{opacity:0}
 .logo-ini{
-  width:100%;height:100%;display:grid;place-items:center;font-weight:800;font-size:34px;
-  color:#fff;letter-spacing:.02em;
+  width:78%;aspect-ratio:1;display:grid;place-items:center;border-radius:var(--radius);
+  background:var(--surface);color:var(--muted);font-weight:700;font-size:18px;
 }
-.card h3{display:none;font-size:13.5px;font-weight:700;line-height:1.3;letter-spacing:-.01em}
-.logo-nombre{
-  width:100%;height:100%;display:grid;place-items:center;padding:12px;text-align:center;
-  font-weight:700;font-size:13.5px;line-height:1.3;letter-spacing:-.01em;color:var(--text);
+@media(min-width:700px){
+  #lista[data-vista="lista"] .grupo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #lista[data-vista="lista"] .letra{grid-column:1/-1}
 }
-.badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}
-.badge{
-  font-family:'Roboto',Helvetica,Arial,sans-serif;font-size:9.5px;padding:2px 7px;border-radius:5px;
-  letter-spacing:.04em;border:1px solid var(--border);color:var(--muted);
-}
-.badge.camara{font-weight:500;color:#fff;border:none}
-.badge.baja{color:#d64545;border-color:#d64545}
-.badge.camara.CMS{background:var(--cms)}
-.badge.camara.CAPEMISA{background:var(--capemisa)}
-.badge.camara.UIS{background:var(--uis)}
-#vacio{grid-column:1/-1;text-align:center;color:var(--muted);padding:60px 0;display:none}
+@media(hover:hover){.card-abrir:hover .nombre{text-decoration:underline;text-underline-offset:3px}}
 
-/* ---------- modal ficha ---------- */
+/* ---------- mosaico ---------- */
+#lista[data-vista="mosaico"]{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px;
+  align-content:start;padding:4px 16px 40px;
+}
+@media(min-width:700px){#lista[data-vista="mosaico"]{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 18px}}
+[data-vista="mosaico"] .grupo{display:contents}
+[data-vista="mosaico"] .letra,[data-vista="mosaico"] .card-tel,
+[data-vista="mosaico"] .act,[data-vista="mosaico"] .meta{display:none !important}
+[data-vista="mosaico"] .card{display:block;padding:0;min-width:0}
+[data-vista="mosaico"] .card-abrir{width:100%;flex-direction:column;gap:4px;text-align:center}
+[data-vista="mosaico"] .logo-box{width:100%}
+[data-vista="mosaico"] .logo-ini{width:66%;font-size:24px}
+[data-vista="mosaico"] .card-texto{width:100%;flex:none;height:34px}
+[data-vista="mosaico"] .nombre{
+  font-size:12.5px;line-height:17px;white-space:normal;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+}
+
+/* ---------- índice A–Z ---------- */
+#indice{
+  position:fixed;right:max(0px,calc((100vw - var(--ancho)) / 2 - 28px));top:var(--indice-top,215px);bottom:10px;z-index:3;width:24px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+#indice button{flex:0 1 23px;min-height:0;font-size:11px;line-height:1;font-weight:500;color:var(--muted)}
+
+#vacio{grid-column:1/-1;text-align:center;padding:64px 32px}
+#vacio strong{display:block;font-size:17px;font-weight:500;margin-bottom:6px}
+#vacio p{color:var(--muted);margin-bottom:18px}
+#vacio button{height:44px;padding:0 18px;border-radius:var(--radius);background:var(--text);color:#fff;font-weight:500}
+
+/* ---------- ficha y novedades: hoja inferior en el celular, centrada en escritorio ---------- */
 dialog{
-  border:none;background:transparent;padding:0;max-width:560px;width:calc(100% - 24px);
-  margin:auto;outline:none;
+  border:none;background:transparent;padding:0;width:100%;max-width:560px;max-height:none;
+  margin:auto auto 0;outline:none;color:var(--text);
 }
-dialog :focus{outline:none}
-dialog :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
-dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
+dialog::backdrop{background:rgba(20,23,28,.5)}
 .ficha{
-  background:var(--surface);border:1px solid var(--border);border-radius:18px;
-  max-height:88vh;overflow-y:auto;padding:22px;position:relative;
+  background:var(--bg);border-radius:18px 18px 0 0;max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);
+  overflow-y:auto;overscroll-behavior:contain;padding:12px 20px calc(24px + env(safe-area-inset-bottom));position:relative;
 }
-.ficha-top{display:flex;gap:16px;align-items:flex-start}
-.ficha .logo-box{width:96px;flex:none;aspect-ratio:1}
-.ficha h2{font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.25;padding-right:30px;color:var(--text)}
-.ficha .actividad{color:var(--muted);font-size:13px;margin-top:4px}
-.cerrar{position:absolute;top:12px;right:12px;color:var(--muted);padding:8px;font-size:18px;line-height:1}
-.ficha .badges{margin:14px 0 4px}
-.datos-lista{margin-top:14px;display:flex;flex-direction:column;gap:2px}
-.dato{
-  display:flex;gap:12px;align-items:baseline;padding:9px 10px;border-radius:9px;
-  font-size:13.5px;
+@media(min-width:700px){dialog{margin:auto}.ficha{border-radius:18px;max-height:88vh}}
+.cerrar{position:absolute;top:8px;right:8px;width:44px;height:44px;display:grid;place-items:center;font-size:18px;z-index:1}
+.ficha .logo-box{width:144px;margin-left:-8px}
+.ficha .logo-ini{width:96px;font-size:32px}
+.ficha h2{font-size:24px;font-weight:700;letter-spacing:-.015em;line-height:1.2;margin-top:4px;overflow-wrap:anywhere}
+.ficha .actividad{color:var(--text2);margin-top:6px}
+.ficha .meta{color:var(--muted);font-size:13.5px;margin-top:6px}
+.ficha .descripcion{color:var(--text2);font-size:14px;margin-top:12px;overflow-wrap:anywhere}
+.ficha .baja{color:var(--danger);font-size:14px;font-weight:500;margin-top:8px}
+.acciones{display:flex;gap:8px;margin:18px 0 10px}
+.acciones a{
+  flex:1;height:50px;display:grid;place-items:center;border-radius:var(--radius);
+  background:var(--surface);color:var(--text);font-weight:500;
 }
-.dato:hover{background:var(--surface2)}
-.dato .k{font-family:'Roboto',Helvetica,Arial,sans-serif;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;width:72px;flex:none}
-.dato .v{word-break:break-word;color:var(--text)}
-.dato .v a{color:var(--text);border-bottom:1px solid #3a4357}
-.sin-info{color:var(--muted);font-style:italic;opacity:.7}
-.cruzado{font-size:12px;color:var(--muted);margin-top:3px}
-.cruzado a{color:var(--accent);cursor:pointer}
-.ficha-acciones{display:flex;gap:8px;margin-top:18px}
-.btn{
-  flex:1;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--surface2);
-  font-weight:700;font-size:13px;text-align:center;
-}
-.btn:hover{border-color:#3a4357}
-.btn.primario{background:var(--accent);color:#000;border-color:var(--accent)}
-.hist{margin-top:18px;border-top:1px solid var(--border);padding-top:12px}
-.hist h4{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px;font-family:'Roboto',Helvetica,Arial,sans-serif}
-.hist-item{font-size:12px;color:var(--muted);padding:3px 0}
-.hist-item b{color:var(--text);font-weight:600}
+.acciones a:first-child{background:var(--accent);color:#fff}
+.dato{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--border);line-height:20px}
+.dato .k{flex:none;width:82px;font-size:14px;color:var(--muted)}
+.dato .v{flex:1;min-width:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.dato .v a{color:var(--text);text-decoration:underline;text-decoration-color:var(--border2);text-underline-offset:3px}
+.dato .v .linea{display:block}
+.dato .v .linea+.linea{margin-top:10px}
+.cruzado{font-size:13px;color:var(--muted);margin-top:4px}
+.btn{width:100%;height:50px;margin-top:18px;border:1px solid var(--border2);border-radius:var(--radius);font-weight:500}
+.hist{margin-top:24px}
+.hist h3{font-size:14px;font-weight:700;margin-bottom:6px}
+.hist-item{font-size:13px;color:var(--muted);padding:4px 0;overflow-wrap:anywhere}
+.hist-item b{color:var(--text);font-weight:500}
 
-/* ---------- panel changelog ---------- */
-#panelNovedades .ficha{max-width:560px}
-.nov-item{padding:10px;border-radius:9px;border-bottom:1px solid var(--border);font-size:13px}
+.nov-item{padding:12px 0;border-bottom:1px solid var(--border);font-size:14px}
 .nov-item:last-child{border-bottom:none}
-.nov-item.nuevo{border-left:3px solid var(--accent);padding-left:9px}
-.nov-tag-nuevo{font-size:10.5px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
-.nov-meta{display:flex;align-items:center;gap:8px;margin-top:3px;flex-wrap:wrap}
-.nov-fecha{font-size:11.5px;color:var(--muted)}
-.nov-tipo{
-  display:inline-flex;align-items:center;gap:6px;font-family:'Roboto',Helvetica,Arial,sans-serif;
-  font-size:11.5px;font-weight:500;
-}
-.nov-tipo::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
-.nov-tipo.alta{color:#1e8e4e}
-.nov-tipo.baja{color:#d64545}
-.nov-tipo.modificacion{color:var(--accent)}
-.nov-tipo.nuevo_rubro{color:#2f6fd0}
-.nov-empresa{font-weight:700;cursor:pointer;color:var(--text);font-size:14px;line-height:1.3}
-.nov-detalle{color:var(--muted);font-size:12px;margin-top:4px;word-break:break-word}
+.nov-tag-nuevo{font-size:12px;font-weight:700;color:#fff;background:var(--accent);padding:1px 7px;border-radius:9px}
+.nov-meta{display:flex;align-items:center;gap:8px;margin-top:3px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.nov-tipo{font-weight:500;color:var(--text2)}
+.nov-tipo.alta{color:#1a7340}
+.nov-tipo.baja{color:var(--danger)}
+.nov-empresa{font-weight:500;font-size:16px;text-align:left;display:block}
+.nov-detalle{color:var(--text2);font-size:13px;margin-top:4px;overflow-wrap:anywhere}
 
-footer{
-  max-width:1100px;margin:0 auto;padding:18px 16px 40px;color:var(--muted);
-  font-size:11.5px;font-family:'Roboto',Helvetica,Arial,sans-serif;border-top:1px solid var(--border);
-}
+footer{max-width:var(--ancho);margin:0 auto;padding:18px 26px 40px 16px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--border)}
 
-/* ---------- inteligencia ---------- */
-.card{position:relative}
-.multi-badge{
-  position:absolute;top:8px;right:8px;width:16px;height:16px;border-radius:50%;
-  background:transparent;border:1.5px solid rgba(232,163,61,.5);color:var(--accent);
-  font-size:8px;font-weight:700;font-family:'Roboto',Helvetica,Arial,sans-serif;
-  display:grid;place-items:center;pointer-events:none;
-}
-
-/* ---------- impresión ---------- */
+/* ---------- impresión: siempre lista, sea cual sea la vista ---------- */
 @media print{
   body{background:#fff;color:#000;font-size:11pt}
-  header,.controles,#contador,footer,dialog,.no-print{display:none !important}
-  #lista{display:block;max-width:none;padding:0}
-  .card{
-    display:flex;flex-direction:row;align-items:center;gap:14px;border:none;
-    border-bottom:1px solid #bbb;border-radius:0;background:#fff;color:#000;
-    padding:8px 0;page-break-inside:avoid;transform:none;
-  }
-  .logo-box{width:58px;height:58px;aspect-ratio:auto;flex:none;border:1px solid #ddd}
-  .logo-ini{color:#000 !important;background:#eee !important;font-size:18px}
-  .card h3{display:block;color:#000;font-size:11pt}
-  .logo-nombre{display:none !important}
-  .card .extra-print{display:block !important;font-size:9pt;color:#333}
-  .badge{color:#333;border-color:#bbb}
-  .badge.camara{color:#000;background:#eee !important}
+  header,footer,dialog,.letra,.card-tel,.no-print{display:none !important}
+  #lista,#lista[data-vista]{display:block;max-width:none;padding:0}
+  #lista .grupo{display:block !important}
+  #lista .card{display:block;padding:8px 0;border-bottom:1px solid #bbb;break-inside:avoid;min-height:0}
+  #lista .card-abrir{flex-direction:row;gap:14px;text-align:left;min-height:0}
+  #lista .logo-box{width:58px}
+  #lista .logo-ini{width:78%;font-size:16px;background:#eee;color:#000}
+  #lista .card-texto{flex:1;width:auto;height:auto}
+  #lista .card-texto>span{display:block !important;white-space:normal;overflow:visible;font-size:9pt;color:#333}
+  #lista .card-texto .nombre{font-size:11pt;color:#000}
+  #lista .card-texto .solo-print:empty{display:none !important}
 }
-.extra-print{display:none}
 </style>
 </head>
 <body>
 
 <header>
   <div class="nav">
-    <div class="brand">Agenda<small>CMS · CAPEMISA · UIS</small></div>
-    <div class="nav-spacer"></div>
-    <button class="icon-btn no-print" id="btnImprimir" title="Imprimir vista actual" aria-label="Imprimir">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
-    </button>
-    <button class="icon-btn no-print" id="btnCompartir" title="Compartir directorio" aria-label="Compartir">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
-    </button>
-    <button class="icon-btn no-print" id="btnNovedades" title="Novedades" aria-label="Novedades">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
-      <span id="badgeNovedades"></span>
-    </button>
+    <h1 class="brand">Agenda</h1>
+    <div class="nav-acciones">
+      <button class="icon-btn" id="btnImprimir" title="Imprimir vista actual" aria-label="Imprimir"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg></button>
+      <button class="icon-btn" id="btnCompartir" title="Compartir directorio" aria-label="Compartir"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+      <button class="icon-btn" id="btnNovedades" title="Novedades" aria-label="Novedades"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span id="badgeNovedades"></span></button>
+    </div>
+  </div>
+  <div class="controles">
+    <div class="search-wrap">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="buscador" type="search" aria-label="Buscar en la agenda" placeholder="Empresa, actividad o contacto" autocomplete="off">
+      <button id="limpiar" aria-label="Limpiar búsqueda">✕</button>
+    </div>
+    <div class="chips" id="chipsCamaras" role="group" aria-label="Cámara"></div>
   </div>
 </header>
 
 <div id="bannerNovedades" class="no-print">
-  <span class="emoji" id="emojiNovedad">✨</span>
   <div class="info" id="textoNovedad"></div>
-  <button class="cerrar-banner" onclick="cerrarBanner()" aria-label="Cerrar">✕</button>
+  <button class="cerrar-banner" onclick="cerrarBanner()" aria-label="Cerrar aviso">✕</button>
 </div>
 
-<div class="controles no-print">
-  <div class="search-wrap">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-    <input id="buscador" type="search" placeholder="Buscar empresa, actividad, rubro, representante…" autocomplete="off">
-    <button id="limpiar" aria-label="Limpiar">✕</button>
+<div class="barra no-print">
+  <div class="rubro">
+    <select id="rubro" aria-label="Filtrar por rubro"><option value="">Rubro: todos</option></select>
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
   </div>
-  <div class="chips" id="chipsCamaras"></div>
+  <div id="contador" role="status"></div>
+  <div class="vistas" role="group" aria-label="Vista">
+    <button data-vista="lista" aria-label="Ver como lista"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 5h4v4H3zM3 15h4v4H3zM11 7h10M11 17h10"/></svg></button>
+    <button data-vista="mosaico" aria-label="Ver como mosaico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></button>
+  </div>
 </div>
 
-
-<div id="contador"></div>
-<main id="lista"><div id="vacio">Sin resultados para esa búsqueda.</div></main>
+<main id="lista" data-vista="lista">
+  <div id="vacio" hidden>
+    <strong>No hay empresas con esa búsqueda</strong>
+    <p>Probá con otra palabra o quitá los filtros.</p>
+    <button id="quitarFiltros">Quitar filtros</button>
+  </div>
+</main>
+<nav id="indice" class="no-print" aria-label="Ir a una letra" hidden></nav>
 
 <dialog id="modalFicha"><div class="ficha" id="fichaContenido"></div></dialog>
 <dialog id="panelNovedades"><div class="ficha" id="novedadesContenido"></div></dialog>
@@ -276,7 +281,7 @@ const $ = s => document.querySelector(s);
 let DB = { empresas: [], cambios: [], generado: null };
 // Ajuste de gris por logo (scraper/ajustar_logos.py): {id: {b, c}}
 let AJUSTE_LOGOS = {};
-let filtro = { q: '', camara: null };
+let filtro = { q: '', camara: '', rubro: '' };
 let porContacto = {};
 
 /* ---------- helpers ---------- */
@@ -286,162 +291,266 @@ const esc = s => (s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 // Los links vienen de scraping: solo http(s) llega a href (evita javascript:).
 const safeUrl = u => /^https?:\/\//i.test(u || '') ? esc(u) : '#';
 const iniciales = n => n.split(/\s+/).filter(w => /\w/.test(w)).slice(0, 2).map(w => w[0]).join('').toUpperCase();
-const hue = n => { let h = 0; for (const c of n) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
+const digitos = t => t.replace(/[^\d+]/g, '');
+const unicos = xs => [...new Set(xs.filter(Boolean))];
+const camarasDe = e => unicos(e.membresias.map(m => m.camara));
+const rubrosDe = e => unicos(e.membresias.map(m => m.rubro));
+// Letra del índice: números y signos van juntos en "#", al principio.
+const letraDe = n => { const c = norm(n).trim().charAt(0).toUpperCase(); return /[A-Z]/.test(c) ? c : '#'; };
 
-function logoHtml(e, lazy = true, conNombre = false) {
-  const fallback = conNombre
-    ? `<div class="logo-nombre">${esc(e.nombre)}</div>`
-    : `<div class="logo-ini" style="background:hsl(${hue(e.nombre)},35%,28%)">${esc(iniciales(e.nombre))}</div>`;
-  // Sin logo, o logo con tinta casi blanca (ajuste: "nombre"): se muestra el nombre.
-  // Placeholder de la cámara (LogoCapemisa): no es el logo de la empresa, se muestra el nombre.
-  const placeholder = /logocapemisa/i.test(e.logo || '');
-  if (!e.logo || placeholder || (AJUSTE_LOGOS[e.id] || {}).nombre) return `<div class="logo-box">${fallback}</div>`;
-  // Si la imagen falla (onerror) o carga pero no tiene nada visible (onload), se muestra el fallback.
+// El campo teléfono puede traer varios números ("(0387) 2430388 / 155 067 733").
+// Se separan para que cada enlace marque uno solo. Si a los siguientes les falta
+// el código de área, toman el del primero.
+function telefonos(texto) {
+  const partes = (texto || '').split(/\s*\/\s*|\s+[-–o]\s+/)
+    .map(t => t.replace(/^[^\d(+]+/, '').trim())
+    .filter(t => digitos(t).length >= 6);
+  const area = ((partes[0] || '').match(/^\(\d+\)/) || [''])[0];
+  return partes.map(t => {
+    const ver = /^[(+0]/.test(t) || !area ? t : `${area} ${t}`;
+    return { ver, marcar: digitos(ver.replace(/\s*int\b.*$/i, '')) };  // el interno no se marca
+  });
+}
+const primerEmail = m => ((m || '').match(/[^\s\/,;]+@[^\s\/,;]+/) || [''])[0];
+
+/* ---------- logos ---------- */
+const inicialesHtml = e => `<span class="logo-ini" aria-hidden="true">${esc(iniciales(e.nombre))}</span>`;
+function logoHtml(e, lazy = true) {
   const aj = AJUSTE_LOGOS[e.id] || {};
+  // Sin logo, o logo con tinta casi blanca (ajuste: "nombre"), o placeholder de la
+  // cámara (LogoCapemisa, no es de la empresa): se muestran las iniciales.
+  if (!e.logo || aj.nombre || /logocapemisa/i.test(e.logo)) return `<span class="logo-box">${inicialesHtml(e)}</span>`;
   const filtro = aj.a !== undefined ? `url(#ajl-${e.id})` : 'grayscale(1)';
   const src = aj.src || e.logo;  // copia alojada en data/logos/ si existe
-  return `<div class="logo-box"><img src="${esc(src)}" alt="" ${lazy ? 'loading="lazy"' : ''} style="filter:${filtro}"
-    data-fb="${esc(fallback)}" onerror="this.parentNode.innerHTML=this.dataset.fb"
-    onload="if(!logoVisible(this))this.parentNode.innerHTML=this.dataset.fb"></div>`;
+  const enc = ENCUADRE[e.id];
+  return `<span class="logo-box"><img src="${esc(src)}" alt="" ${lazy ? 'loading="lazy"' : ''} data-id="${e.id}"
+    class="${enc === undefined ? 'midiendo' : ''}" style="filter:${filtro};${enc || ''}"></span>`;
 }
 
-// Mide la imagen ya cargada: cuenta píxeles opacos y no blancos (en gris, un logo blanco desaparece).
-// Si el origen no permite leer píxeles (sin CORS), no se puede medir: se muestra el logo.
-function logoVisible(img) {
-  try {
-    const s = 48, c = document.createElement('canvas');
-    c.width = c.height = s;
-    const ctx = c.getContext('2d', { willReadFrequently: true });
-    ctx.drawImage(img, 0, 0, s, s);
-    const d = ctx.getImageData(0, 0, s, s).data;
-    let vis = 0;
-    for (let i = 0; i < d.length; i += 4)
-      if (d[i + 3] > 40 && (d[i] + d[i + 1] + d[i + 2]) / 3 < 235) vis++;
-    return vis >= s * s * 0.02;
-  } catch (err) {
-    return true;
+// Los logos vienen con márgenes muy distintos. Al cargar cada uno se mide dónde hay
+// tinta y se escala para que todos ocupen un área pareja dentro del cuadro.
+const ENCUADRE = {};  // id -> estilo ya calculado ('' = no se pudo medir)
+function encuadrar(img) {
+  const { a = 1, o = 0 } = AJUSTE_LOGOS[img.dataset.id] || {};
+  const nw = img.naturalWidth || 150, nh = img.naturalHeight || 150;
+  const k = 160 / Math.max(nw, nh), w = Math.max(1, Math.round(nw * k)), h = Math.max(1, Math.round(nh * k));
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
+  ctx.drawImage(img, 0, 0, w, h);
+  let d;
+  try { d = ctx.getImageData(0, 0, w, h).data; } catch (err) { return ''; }  // otro origen sin CORS: se deja como viene
+  let x0 = w, y0 = h, x1 = -1, y1 = -1, tinta = 0;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = (y * w + x) * 4;
+    if ((d[i] * .2126 + d[i + 1] * .7152 + d[i + 2] * .0722) * a + o >= 235) continue;
+    tinta++;
+    if (x < x0) x0 = x; if (x > x1) x1 = x;
+    if (y < y0) y0 = y; if (y > y1) y1 = y;
   }
+  if (tinta < w * h * .006) return null;  // imagen vacía o blanca: van las iniciales
+  const bw = x1 - x0 + 1, bh = y1 - y0 + 1;
+  const e = Math.min(.9 / bw, .83 / bh, Math.sqrt(.48 / (bw * bh)));  // fracción del cuadro por píxel
+  const pct = v => (v * 100).toFixed(2) + '%';
+  return `inset:auto;width:${pct(w * e)};height:${pct(h * e)};max-width:none;object-fit:fill;` +
+    `left:${pct(.5 - (x0 + bw / 2) * e)};top:${pct(.5 - (y0 + bh / 2) * e)}`;
 }
-
-function badgesHtml(e) {
-  const camaras = [...new Set(e.membresias.map(m => m.camara))];
-  const rubros = [...new Set(e.membresias.map(m => m.rubro).filter(r => r))];
-  return `<div class="badges">
-    ${camaras.map(c => `<span class="badge camara ${esc(c)}">${esc(c)}</span>`).join('')}
-    ${rubros.slice(0, 3).map(r => `<span class="badge">${esc(r)}</span>`).join('')}
-    ${rubros.length > 3 ? `<span class="badge">+${rubros.length - 3}</span>` : ''}
-  </div>`;
+function ponerIniciales(img) {
+  const e = DB.empresas.find(x => x.id === +img.dataset.id);
+  if (e && img.parentNode) img.parentNode.innerHTML = inicialesHtml(e);
 }
+// load y error de <img> no burbujean: se escuchan en captura.
+document.addEventListener('load', ev => {
+  const img = ev.target;
+  if (!img.matches || !img.matches('.logo-box img')) return;
+  const id = img.dataset.id;
+  if (ENCUADRE[id] === undefined) {
+    const enc = encuadrar(img);
+    if (enc === null) return ponerIniciales(img);
+    ENCUADRE[id] = enc;
+    img.style.cssText += enc;
+  }
+  img.classList.remove('midiendo');
+}, true);
+document.addEventListener('error', ev => {
+  if (ev.target.matches && ev.target.matches('.logo-box img')) ponerIniciales(ev.target);
+}, true);
 
 /* ---------- filtrado + render lista ---------- */
+const activas = () => DB.empresas.filter(e => e.estado !== 'baja');
+const enCamara = e => !filtro.camara || e.membresias.some(m => m.camara === filtro.camara);
 function filtrar() {
-  const q = norm(filtro.q);
-  return DB.empresas.filter(e => {
-    if (e.estado === 'baja') return false;
-    if (filtro.camara && !e.membresias.some(m => m.camara === filtro.camara)) return false;
-    if (!q) return true;
-    return e._busqueda.includes(q);
-  });
+  const q = norm(filtro.q.trim());
+  return activas().filter(e => enCamara(e)
+    && (!filtro.rubro || e.membresias.some(m => m.rubro === filtro.rubro))
+    && (!q || e._busqueda.includes(q)));
+}
+
+const ICONO_TEL = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
+const metaDe = e => [rubrosDe(e)[0], camarasDe(e).join(' y ')].filter(Boolean).join(' · ');
+
+function cardHtml(e) {
+  const tel = telefonos(e.telefono);
+  return `<article class="card" data-id="${e.id}">
+    <button class="card-abrir">
+      ${logoHtml(e)}
+      <span class="card-texto">
+        <span class="nombre">${esc(e.nombre)}</span>
+        <span class="act">${esc(e.actividad)}</span>
+        <span class="meta">${esc(metaDe(e))}</span>
+        <span class="solo-print">${esc([tel.map(t => t.ver).join(' / '), e.email, e.direccion].filter(Boolean).join(' · '))}</span>
+      </span>
+    </button>
+    ${tel.length ? `<a class="card-tel" href="tel:${esc(tel[0].marcar)}" aria-label="Llamar a ${esc(e.nombre)}">${ICONO_TEL}</a>` : ''}
+  </article>`;
 }
 
 function renderLista() {
   const items = filtrar();
   const lista = $('#lista');
-  lista.querySelectorAll('.card').forEach(c => c.remove());
-  $('#vacio').style.display = items.length ? 'none' : 'block';
+  lista.querySelectorAll('.grupo').forEach(g => g.remove());
+  $('#vacio').hidden = items.length > 0;
   $('#contador').textContent = `${items.length} empresa${items.length === 1 ? '' : 's'}`;
-  const frag = document.createDocumentFragment();
+  const grupos = new Map();
   for (const e of items) {
-    const card = document.createElement('article');
-    card.className = 'card';
-    card.setAttribute('aria-label', e.nombre);
-    card.innerHTML = `
-      ${logoHtml(e, true, true)}
-      <h3>${esc(e.nombre)}</h3>`;
-    // Accesible por teclado: la tarjeta es un botón (Enter / Espacio abren la ficha)
-    card.setAttribute('role', 'button');
-    card.tabIndex = 0;
-    card.addEventListener('click', () => abrirFicha(e));
-    card.addEventListener('keydown', ev => {
-      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); abrirFicha(e); }
-    });
-    frag.appendChild(card);
+    const l = letraDe(e.nombre);
+    if (!grupos.has(l)) grupos.set(l, []);
+    grupos.get(l).push(e);
   }
-  lista.appendChild(frag);
+  const orden = [...grupos.keys()].sort((a, b) => (a === '#' ? -1 : b === '#' ? 1 : a.localeCompare(b)));
+  lista.insertAdjacentHTML('beforeend', orden.map(l => `<section class="grupo" data-letra="${l}">
+    <h2 class="letra">${l}</h2>
+    ${grupos.get(l).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es')).map(cardHtml).join('')}
+  </section>`).join(''));
+  $('#indice').innerHTML = orden.map(l =>
+    `<button data-letra="${l}" aria-label="Ir a ${l === '#' ? 'números' : l}">${l}</button>`).join('');
+  actualizarIndice();
 }
+// Al cambiar un filtro se vuelve al principio de los resultados.
+function refrescar() {
+  renderLista();
+  const tope = $('.barra').offsetTop - $('header').offsetHeight;
+  if (scrollY > tope) scrollTo(0, Math.max(0, tope));
+}
+$('#lista').addEventListener('click', ev => {
+  const b = ev.target.closest('.card-abrir');
+  if (b) abrirFicha(DB.empresas.find(x => x.id === +b.parentNode.dataset.id));
+});
 
-/* ---------- chips ---------- */
+/* ---------- vista lista / mosaico e índice A–Z ---------- */
+function ponerVista(v) {
+  $('#lista').dataset.vista = v;
+  document.querySelectorAll('.vistas button').forEach(b => b.setAttribute('aria-pressed', b.dataset.vista === v));
+  try { localStorage.setItem('vista', v); } catch (e) { /* sin storage */ }
+  actualizarIndice();
+}
+document.querySelectorAll('.vistas button').forEach(b => b.onclick = () => ponerVista(b.dataset.vista));
+function actualizarIndice() {
+  $('#indice').hidden = $('#lista').dataset.vista !== 'lista' || $('#indice').children.length < 6;
+  ubicarIndice();
+}
+// El índice arranca donde empieza la lista y sube con ella hasta el encabezado fijo.
+function ubicarIndice() {
+  const top = Math.max($('header').getBoundingClientRect().bottom, $('#lista').getBoundingClientRect().top);
+  $('#indice').style.setProperty('--indice-top', `${Math.round(top) + 6}px`);
+}
+addEventListener('scroll', ubicarIndice, { passive: true });
+addEventListener('resize', ubicarIndice);
+$('#indice').addEventListener('click', ev => {
+  const b = ev.target.closest('button');
+  if (b) $(`.grupo[data-letra="${b.dataset.letra}"]`).scrollIntoView();
+});
+
+/* ---------- cámaras y rubros ---------- */
 function renderChips() {
-  const camaraCounts = {};
-  DB.empresas.filter(e => e.estado !== 'baja').forEach(e => {
-    const camarasEmpresa = [...new Set(e.membresias.map(m => m.camara))];
-    camarasEmpresa.forEach(c => camaraCounts[c] = (camaraCounts[c] || 0) + 1);
-  });
-  const camaras = Object.keys(camaraCounts);
-  $('#chipsCamaras').innerHTML = camaras.map(c =>
-    `<button class="chip" data-camara="${esc(c)}">${esc(c)} <span class="count mono">${camaraCounts[c]}</span></button>`).join('');
-
-  $('#chipsCamaras').addEventListener('click', ev => {
-    const b = ev.target.closest('.chip'); if (!b) return;
-    filtro.camara = filtro.camara === b.dataset.camara ? null : b.dataset.camara;
-    actualizarChips(); renderLista();
-  });
+  const cuenta = {};
+  activas().forEach(e => camarasDe(e).forEach(c => cuenta[c] = (cuenta[c] || 0) + 1));
+  const camaras = Object.keys(cuenta).sort((a, b) => cuenta[b] - cuenta[a]);
+  $('#chipsCamaras').innerHTML = [['', 'Todas', activas().length], ...camaras.map(c => [c, c, cuenta[c]])].map(([v, t, n]) =>
+    `<button class="chip" data-camara="${esc(v)}">${esc(t)} <span class="count mono">${n}</span></button>`).join('');
+  actualizarFiltros();
 }
-function actualizarChips() {
-  document.querySelectorAll('#chipsCamaras .chip').forEach(c =>
-    c.classList.toggle('activo', c.dataset.camara === filtro.camara));
+function actualizarFiltros() {
+  document.querySelectorAll('#chipsCamaras .chip').forEach(c => {
+    const on = c.dataset.camara === filtro.camara;
+    c.classList.toggle('activo', on);
+    c.setAttribute('aria-pressed', on);
+  });
+  // Los rubros y sus cantidades son los de la cámara elegida.
+  const cuenta = {};
+  activas().filter(enCamara).forEach(e => unicos(e.membresias
+    .filter(m => !filtro.camara || m.camara === filtro.camara).map(m => m.rubro))
+    .forEach(r => cuenta[r] = (cuenta[r] || 0) + 1));
+  $('#rubro').innerHTML = '<option value="">Rubro: todos</option>' + Object.keys(cuenta)
+    .sort((a, b) => cuenta[b] - cuenta[a] || a.localeCompare(b, 'es'))
+    .map(r => `<option value="${esc(r)}">${esc(r)} (${cuenta[r]})</option>`).join('');
+  $('#rubro').value = filtro.rubro;
 }
+$('#chipsCamaras').addEventListener('click', ev => {
+  const b = ev.target.closest('.chip'); if (!b) return;
+  filtro.camara = b.dataset.camara; filtro.rubro = '';
+  actualizarFiltros(); refrescar();
+});
+$('#rubro').addEventListener('change', ev => { filtro.rubro = ev.target.value; refrescar(); });
+$('#quitarFiltros').onclick = () => {
+  filtro = { q: '', camara: '', rubro: '' };
+  $('#buscador').value = ''; $('#limpiar').style.display = 'none';
+  actualizarFiltros(); refrescar();
+};
 
 /* ---------- ficha ---------- */
-const SIN_INFO = '<span class="sin-info">Sin información</span>';
-function dato(k, vHtml, siempre = false) {
-  if (!vHtml && !siempre) return '';
-  return `<div class="dato"><span class="k">${k}</span><span class="v">${vHtml || SIN_INFO}</span></div>`;
-}
+// Los datos vacíos no se muestran.
+const dato = (k, vHtml) => vHtml ? `<div class="dato"><span class="k">${k}</span><span class="v">${vHtml}</span></div>` : '';
+const red = u => u ? `<a href="${safeUrl(u)}" target="_blank" rel="noopener">${esc(u.replace(/\/$/, '').split('/').pop())}</a>` : '';
 
 function abrirFicha(e, pushUrl = true) {
   const cont = $('#fichaContenido');
   const cambiosEmpresa = DB.cambios.filter(c => c.empresa_id === e.id).slice(0, 8);
-  const colegas = (porContacto[norm(e.contacto)] || []).filter(x => x.id !== e.id);
-  const webHost = e.web ? e.web.replace(/^https?:\/\//, '').replace(/\/$/, '') : null;
+  const colegas = (porContacto[norm(e.contacto)] || []).filter(x => x.id !== e.id && x.estado !== 'baja');
+  const webHost = e.web ? e.web.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') : '';
+  const tel = telefonos(e.telefono), mail = primerEmail(e.email);
+  const lugar = e.direccion || e.ubicacion;
+  const acciones = [
+    tel.length && ['Llamar', `tel:${esc(tel[0].marcar)}`],
+    mail && ['Email', `mailto:${esc(mail)}`],
+    e.web && safeUrl(e.web) !== '#' && ['Web', safeUrl(e.web), true],
+    lugar && ['Mapa', `https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(/salta/i.test(lugar) ? lugar : lugar + ', Salta')}`, true],
+  ].filter(Boolean);
 
   cont.innerHTML = `
     <button class="cerrar" aria-label="Cerrar">✕</button>
-    <div class="ficha-top">
-      ${logoHtml(e, false, true)}
-      <div>
-        <h2>${esc(e.nombre)}</h2>
-        ${e.actividad ? `<div class="actividad">${esc(e.actividad)}</div>` : ''}
-      </div>
-    </div>
-    ${e.estado === 'baja' ? '<div class="badges"><span class="badge baja">BAJA · ficha conservada</span></div>' : ''}
-    ${badgesHtml(e)}
-    ${e.descripcion ? `<p style="font-size:13px;color:var(--muted);margin-top:10px">${esc(e.descripcion)}</p>` : ''}
+    ${logoHtml(e, false)}
+    <h2>${esc(e.nombre)}</h2>
+    ${e.actividad ? `<p class="actividad">${esc(e.actividad)}</p>` : ''}
+    <p class="meta">${esc(metaDe(e))}</p>
+    ${e.estado === 'baja' ? '<p class="baja">Dada de baja en su cámara. Se conserva la ficha.</p>' : ''}
+    ${e.descripcion ? `<p class="descripcion">${esc(e.descripcion)}</p>` : ''}
+    ${acciones.length ? `<div class="acciones no-print">${acciones.map(([t, h, ext]) =>
+      `<a href="${h}"${ext ? ' target="_blank" rel="noopener"' : ''}>${t}</a>`).join('')}</div>` : ''}
     <div class="datos-lista">
-      ${dato('Dirección', e.direccion ? esc(e.direccion) + (e.ubicacion ? ` <span style="color:var(--muted)">· ${esc(e.ubicacion)}</span>` : '') : (e.ubicacion ? esc(e.ubicacion) : null), true)}
-      ${dato('Teléfono', e.telefono ? `<a href="tel:${esc(e.telefono.replace(/[^\d+]/g, ''))}" class="mono">${esc(e.telefono)}</a>` : null, true)}
-      ${dato('Email', e.email ? `<a href="mailto:${esc(e.email)}" class="mono">${esc(e.email)}</a>` : null, true)}
-      ${dato('Web', e.web ? `<a href="${safeUrl(e.web)}" target="_blank" rel="noopener" class="mono">${esc(webHost)}</a>` : null, true)}
-      ${dato('Instagram', e.instagram ? `<a href="${safeUrl(e.instagram)}" target="_blank" rel="noopener" class="mono">@${esc(e.instagram.replace(/\/$/, '').split('/').pop())}</a>` : null)}
-      ${dato('Facebook', e.facebook ? `<a href="${safeUrl(e.facebook)}" target="_blank" rel="noopener" class="mono">${esc(e.facebook.replace(/\/$/, '').split('/').pop())}</a>` : null)}
-      ${dato('LinkedIn', e.linkedin ? `<a href="${safeUrl(e.linkedin)}" target="_blank" rel="noopener" class="mono">${esc(e.linkedin.replace(/\/$/, '').split('/').pop())}</a>` : null)}
-      ${dato('Contacto', e.contacto ? esc(e.contacto) + (colegas.length ? `<div class="cruzado">también en: ${colegas.map(x => `<a data-id="${x.id}">${esc(x.nombre)}</a>`).join(', ')}</div>` : '') : null)}
-      ${dato('Membresías', e.membresias.map(m => `${esc(m.camara)}${m.rubro ? ` / ${esc(m.rubro)}` : ''}`).join('<br>'))}
+      ${dato('Teléfono', tel.length ? tel.map(t => `<a class="linea" href="tel:${esc(t.marcar)}">${esc(t.ver)}</a>`).join('') : esc(e.telefono))}
+      ${dato('Email', (e.email || '').split(/\s*\/\s*|\s+/).filter(Boolean).map(m => `<a class="linea" href="mailto:${esc(m)}">${esc(m)}</a>`).join(''))}
+      ${dato('Dirección', esc(unicos([e.direccion, e.ubicacion]).join(' · ')))}
+      ${dato('Contacto', e.contacto ? esc(e.contacto) + (colegas.length ? `<div class="cruzado">También en: ${colegas.map(x => `<a href="?empresa=${esc(x.slug)}" data-id="${x.id}">${esc(x.nombre)}</a>`).join(', ')}</div>` : '') : '')}
+      ${dato('Web', e.web ? `<a href="${safeUrl(e.web)}" target="_blank" rel="noopener">${esc(webHost)}</a>` : '')}
+      ${dato('Instagram', red(e.instagram))}
+      ${dato('Facebook', red(e.facebook))}
+      ${dato('LinkedIn', red(e.linkedin))}
+      ${dato('Cámara', e.membresias.map(m => `<span class="linea">${esc(m.camara)}${m.rubro ? ` · ${esc(m.rubro)}` : ''}</span>`).join(''))}
     </div>
-    <div class="ficha-acciones no-print">
-      <button class="btn primario" id="btnCompartirFicha">Compartir</button>
-    </div>
-    ${cambiosEmpresa.length ? `<div class="hist"><h4>Historial</h4>${cambiosEmpresa.map(c =>
-      `<div class="hist-item"><span class="mono">${c.fecha.slice(0, 10)}</span> · ${c.tipo}${c.campo ? ` <b>${esc(c.campo)}</b>` : ''}${c.despues ? ` → ${esc(c.despues)}` : ''}</div>`).join('')}</div>` : ''}
+    <button class="btn no-print" id="btnCompartirFicha">Compartir ficha</button>
+    ${cambiosEmpresa.length ? `<div class="hist"><h3>Historial</h3>${cambiosEmpresa.map(c =>
+      `<div class="hist-item"><span class="mono">${esc(c.fecha.slice(0, 10))}</span> · ${esc(c.tipo)}${c.campo ? ` <b>${esc(c.campo)}</b>` : ''}${c.despues ? ` → ${esc(c.despues)}` : ''}</div>`).join('')}</div>` : ''}
   `;
 
   cont.querySelector('.cerrar').onclick = () => $('#modalFicha').close();
   cont.querySelectorAll('.cruzado a').forEach(a =>
-    a.onclick = () => abrirFicha(DB.empresas.find(x => x.id === +a.dataset.id)));
+    a.onclick = ev => { ev.preventDefault(); abrirFicha(DB.empresas.find(x => x.id === +a.dataset.id)); });
   cont.querySelector('#btnCompartirFicha').onclick = () => compartirFicha(e);
 
   const modal = $('#modalFicha');
   if (!modal.open) modal.showModal();
+  cont.scrollTop = 0;
   if (pushUrl) history.replaceState(null, '', `?empresa=${e.slug}`);
 }
 
@@ -535,6 +644,7 @@ function actualizarBannerNovedades() {
 let bannerUltima = '';
 function cerrarBanner() {
   $('#bannerNovedades').style.display = 'none';
+  ubicarIndice();
   try { localStorage.setItem('bannerCerradoHasta', bannerUltima); } catch (e) { /* sin storage */ }
 }
 $('#btnNovedades').onclick = () => {
@@ -545,12 +655,12 @@ $('#btnNovedades').onclick = () => {
   const vistoAntes = leerVistoHasta();
   cont.innerHTML = `
     <button class="cerrar" aria-label="Cerrar">✕</button>
-    <h2 style="font-size:17px;margin-bottom:12px">🔔 Novedades</h2>
+    <h2>Novedades</h2>
     ${items.length ? items.map(c => {
       const nuevo = c.fecha > vistoAntes;
       return `
       <div class="nov-item${nuevo ? ' nuevo' : ''}">
-        <div class="nov-empresa" ${c.empresa_id ? `data-id="${c.empresa_id}"` : ''}>${esc(c.empresa)}</div>
+        <button class="nov-empresa" ${c.empresa_id ? `data-id="${c.empresa_id}"` : 'disabled'}>${esc(c.empresa)}</button>
         <div class="nov-meta">
           ${nuevo ? '<span class="nov-tag-nuevo">Nuevo</span>' : ''}
           <span class="nov-fecha">${c.fecha.slice(0, 10)}</span>
@@ -575,16 +685,15 @@ $('#panelNovedades').addEventListener('close', () => {
   actualizarBadge();
 });
 
-/* ---------- inteligencia ---------- */
 /* ---------- buscador ---------- */
 let debounce;
 $('#buscador').addEventListener('input', ev => {
   clearTimeout(debounce);
   $('#limpiar').style.display = ev.target.value ? 'block' : 'none';
-  debounce = setTimeout(() => { filtro.q = ev.target.value; renderLista(); }, 120);
+  debounce = setTimeout(() => { filtro.q = ev.target.value; refrescar(); }, 120);
 });
 $('#limpiar').onclick = () => {
-  $('#buscador').value = ''; filtro.q = ''; $('#limpiar').style.display = 'none'; renderLista();
+  $('#buscador').value = ''; filtro.q = ''; $('#limpiar').style.display = 'none'; refrescar(); $('#buscador').focus();
 };
 
 /* ---------- init ---------- */
@@ -616,10 +725,14 @@ $('#limpiar').onclick = () => {
   }
   $('#metaGenerado').textContent = DB.generado ? `actualizado ${DB.generado.slice(0, 10)}` : '';
   renderChips();
+  let vista = '';
+  try { vista = localStorage.getItem('vista'); } catch (e) { /* sin storage */ }
+  ponerVista(vista === 'mosaico' ? 'mosaico' : 'lista');  // por defecto, lista
   renderLista();
   if (!leerVistoHasta()) marcarVisto();  // primera visita: no heredar novedades
   actualizarBadge();
   actualizarBannerNovedades();
+  ubicarIndice();
   const slug = new URLSearchParams(location.search).get('empresa');
   if (slug) {
     const e = DB.empresas.find(x => x.slug === slug);

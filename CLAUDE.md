@@ -182,9 +182,12 @@ Cada run semanal: scrape → diff contra CSVs por `nombre_norm` (altas / bajas /
 
 Single-file `index.html`. Sin dependencias externas salvo Google Fonts (Roboto).
 
-- **Lista**: cards compactas → logo 200px (redondeado, lazy-load, fallback iniciales), nombre, rubro badge, cámara badge.
-- **Ficha** (modal): logo grande, actividad, dirección, teléfono (`tel:`), email (`mailto:`), redes, sitio web, representante, membresías, historial de cambios.
-- **Buscador**: input único (nombre, actividad, rubro, representante) + chips por cámara y rubro.
+- **Lista** (vista por defecto): agrupada por letra con índice A–Z; fila con logo, nombre, actividad, rubro · cámara y botón para llamar.
+- **Mosaico** (vista alternativa, se recuerda en localStorage): 3 logos por fila con el nombre debajo. Mismo HTML que la lista; cambia solo el CSS (`#lista[data-vista]`).
+- **Logos**: en gris, encuadrados en el navegador (`encuadrar()`) para que todos ocupen un área pareja. Sin logo → iniciales. Requiere `data/logos_ajuste.json` en el deploy.
+- **Ficha** (hoja inferior en celular): acciones Llamar / Email / Web / Mapa, datos (los vacíos no se muestran), redes, contacto, membresías, historial de cambios.
+- **Teléfonos**: `telefonos()` separa los números de un mismo campo; cada enlace `tel:` marca uno solo.
+- **Buscador**: input único (nombre, actividad, rubro, representante) + pestañas por cámara + selector de rubro.
 - **Compartir**: Web Share API; ficha individual via `?empresa=slug`; fallback clipboard en desktop.
 - **Imprimir**: `@media print` → lista filtrada limpia en A4, una empresa por bloque.
 - Light theme default (fijado por Judas, 2026-11-11; no volver a dark). Diseño consistente con Antigravity v2.

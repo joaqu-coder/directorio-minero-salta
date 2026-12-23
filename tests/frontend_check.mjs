@@ -58,6 +58,50 @@ try {
     await ctx.close();
   }
 
+  // --- 1b. Vista, filtros, teléfonos y logos ---
+  {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 780 }, isMobile: true, serviceWorkers: 'block' });
+    const page = await ctx.newPage();
+    await page.goto(BASE, { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('.card');
+    const total = await page.locator('.card').count();
+    check(await page.getAttribute('#lista', 'data-vista') === 'lista', 'arranca en vista lista');
+
+    const casos = await page.evaluate(() => ['(0387) 2430388 / 155 067 733', '(0387) 4318200 – 155 683 490',
+      '(0387) 4236700 o (0388) 4311400', '(0387) 4311977 Int. 126', 'Tel.: +54 11 6841 5795',
+      'Fijo: (0387) 4350661 / Móvil: 155 952 867', '', null].map(t => telefonos(t).map(x => x.marcar).join('|')));
+    const esperado = ['03872430388|0387155067733', '03874318200|0387155683490', '03874236700|03884311400',
+      '03874311977', '+541168415795', '03874350661|0387155952867', '', ''];
+    check(JSON.stringify(casos) === JSON.stringify(esperado), `cada teléfono se marca por separado (${casos.join(', ')})`);
+    const largos = await page.$$eval('.card-tel', as => as.map(a => a.getAttribute('href')).filter(h => h.replace(/\D/g, '').length > 15));
+    check(largos.length === 0, `ningún enlace tel: junta dos números (${largos.join(', ') || 'ninguno'})`);
+
+    await page.click('.chip[data-camara="CMS"]');
+    const cms = await page.locator('.card').count();
+    check(cms > 0 && cms < total && await page.textContent('#contador') === `${cms} empresas`, `filtro por cámara (CMS: ${cms} de ${total})`);
+    await page.click('.chip[data-camara=""]');
+    const rubro = await page.$eval('#rubro', s => ({ v: s.options[1].value, n: +s.options[1].text.match(/\((\d+)\)$/)[1] }));
+    await page.selectOption('#rubro', rubro.v);
+    check(await page.locator('.card').count() === rubro.n, `filtro por rubro (${rubro.v}: ${rubro.n})`);
+    await page.fill('#buscador', 'zzzznada');
+    await page.waitForSelector('#vacio:not([hidden])');
+    await page.click('#quitarFiltros');
+    check(await page.locator('.card').count() === total, 'quitar filtros vuelve a mostrar todas');
+
+    await page.click('#indice button[data-letra="M"]');
+    const dif = await page.evaluate(() => Math.abs(document.querySelector('.grupo[data-letra="M"]').getBoundingClientRect().top
+      - document.querySelector('header').getBoundingClientRect().bottom));
+    check(dif < 3, `el índice lleva a la letra M (diferencia ${dif}px)`);
+
+    await page.click('.vistas [data-vista="mosaico"]');
+    await page.reload(); await page.waitForSelector('.card');
+    check(await page.getAttribute('#lista', 'data-vista') === 'mosaico', 'recuerda la vista mosaico');
+    await page.waitForFunction(() => document.querySelector('.logo-box img') && !document.querySelector('.logo-box img').classList.contains('midiendo'));
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    check(over <= 0, `mosaico sin scroll horizontal (exceso ${over}px)`);
+    await ctx.close();
+  }
+
   // --- 2. Escape y esquemas de URL con datos hostiles ---
   const original = JSON.parse(readFileSync(join(SERVIR, 'data', 'empresas.json'), 'utf-8'));
   const base = original.empresas[0];
