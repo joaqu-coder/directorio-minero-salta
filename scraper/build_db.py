@@ -22,7 +22,7 @@ PLACEHOLDER_MD5 = {
     "aee184964155730855513a270056ec19",  # placeholder gris de 8336 bytes (16 empresas)
     "44f72ef542795b19d2f4dfc8456c7aca",  # banner colorido CAPEMISA de 76496 bytes
 }
-PLACEHOLDER_NOMBRE = re.compile(r"logo-?capemisa|capemisa\.com\.ar/wp-content/uploads/2021/11/logo-1\.png$", re.I)
+PLACEHOLDER_NOMBRE = re.compile(r"logo-?capemisa|capemisa\.com\.ar/wp-content/uploads/2021/11/logo-1\.png$|uis\.com\.ar/wp-content/themes/uis/images/featured", re.I)
 
 
 def es_placeholder_camara(logo):
@@ -36,6 +36,18 @@ def es_placeholder_camara(logo):
         if ruta.exists():
             return hashlib.md5(ruta.read_bytes()).hexdigest() in PLACEHOLDER_MD5
     return False
+
+# Las cámaras escriben el mismo rubro de formas distintas. Se unifica solo en el
+# JSON público: los CSV conservan el valor de la fuente para que matching.py no
+# registre cambios falsos.
+RUBROS_EQUIVALENTES = {
+    "Ind. Energía": "Energía",
+    "Ind. Construcción": "Construcción",
+    "Ind. Azucarera": "Ind. Azucareras y derivados",
+    "Ind. Minera": "Minería",
+    "Ind. Metalurgica": "Ind. Metalúrgica",
+    "Ind. Metalmecanica": "Ind. Metalmecánica",
+}
 
 ESQUEMA = """
 CREATE TABLE empresas (
@@ -154,11 +166,11 @@ def main():
     # ---- JSON para el frontend ----
     memb_por_empresa = {}
     for m in membresias:
-        memb_por_empresa.setdefault(m["empresa_id"], []).append({
-            "camara": m["camara"],
-            "rubro": m["rubro"] or None,
-            "url": m["url_ficha"] or None,
-        })
+        lista = memb_por_empresa.setdefault(m["empresa_id"], [])
+        rubro = RUBROS_EQUIVALENTES.get(m["rubro"], m["rubro"]) or None
+        if any(x["camara"] == m["camara"] and x["rubro"] == rubro for x in lista):
+            continue
+        lista.append({"camara": m["camara"], "rubro": rubro, "url": m["url_ficha"] or None})
 
     slugs_usados = set()
     salida = []
