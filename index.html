@@ -104,7 +104,7 @@ header{
 .card-abrir{flex:1;min-width:0;min-height:80px;display:flex;align-items:center;gap:14px;text-align:left}
 .card-texto{flex:1;min-width:0;display:block}
 .card-texto>span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.card-texto .nombre{font-size:16px;font-weight:500}
+.card-texto>span.nombre{font-size:16px;font-weight:500;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
 .card-texto .act{font-size:14px;color:var(--text2)}
 .card-texto .meta{margin-top:2px;font-size:12.5px;color:var(--muted)}
 .card-texto .solo-print{display:none}
@@ -141,9 +141,10 @@ header{
 [data-vista="mosaico"] .logo-ini{display:none}
 [data-vista="mosaico"] .logo-nombre{
   width:100%;max-height:100%;overflow:hidden;
-  font-size:clamp(11.5px,3.2vw,13px);line-height:1.3;font-weight:500;letter-spacing:-.01em;text-align:center;overflow-wrap:break-word;
+  font-size:clamp(10.5px,2.8vw,13px);line-height:1.3;font-weight:500;letter-spacing:-.01em;text-align:center;overflow-wrap:break-word;
 }
 [data-vista="mosaico"] .logo-box .logo-nombre{display:block}
+[data-vista="mosaico"] .logo-box:has(.logo-nombre){background:var(--surface);border-radius:var(--radius);padding:6px 1px}
 
 /* ---------- índice A–Z ---------- */
 #indice{
@@ -151,6 +152,19 @@ header{
   display:flex;flex-direction:column;justify-content:center;
 }
 #indice button{flex:0 1 23px;min-height:0;font-size:11px;line-height:1;font-weight:500;color:var(--muted)}
+/* Con poca altura (celular acostado) las letras no entran: el índice se desliza en vez de encimarse. */
+@media(max-height:560px){
+  #indice{justify-content:flex-start;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+  #indice::-webkit-scrollbar{display:none}
+  #indice button{flex:0 0 20px}
+}
+/* Pantallas angostas: el rubro pasa a su propia fila y las cámaras entran completas. */
+@media(max-width:359px){
+  .barra{flex-wrap:wrap;row-gap:8px}
+  .rubro{flex-basis:100%;max-width:none}
+  .chip{font-size:13px;padding:0}
+  #buscador:placeholder-shown{padding-right:8px;font-size:15px}
+}
 
 #vacio{grid-column:1/-1;text-align:center;padding:64px 32px}
 #vacio strong{display:block;font-size:17px;font-weight:500;margin-bottom:6px}
@@ -316,6 +330,15 @@ function telefonos(texto) {
   });
 }
 const primerEmail = m => ((m || '').match(/[^\s\/,;]+@[^\s\/,;]+/) || [''])[0];
+
+// Historial y novedades: fecha local, campos con tilde y direcciones web cortas.
+const fechaCorta = f => f.slice(0, 10).split('-').reverse().join('/');
+const CAMPOS = { actividad: 'Actividad', direccion: 'Dirección', telefono: 'Teléfono', email: 'Email',
+  sitio_web: 'Sitio web', instagram: 'Instagram', facebook: 'Facebook', linkedin: 'LinkedIn',
+  logo_url: 'Logo', descripcion: 'Descripción', ubicacion: 'Ubicación', membresia: 'Membresía',
+  reingreso: 'Reingreso', nombre: 'Nombre' };
+const nombreCampo = c => CAMPOS[c] || c;
+const valorCorto = v => (v || '').replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '');
 
 /* ---------- logos ---------- */
 // Sin logo: iniciales en la lista y en la ficha, nombre en el mosaico (lo decide el CSS).
@@ -545,7 +568,7 @@ function abrirFicha(e, pushUrl = true) {
     </div>
     <button class="btn no-print" id="btnCompartirFicha">Compartir ficha</button>
     ${cambiosEmpresa.length ? `<div class="hist"><h3>Historial</h3>${cambiosEmpresa.map(c =>
-      `<div class="hist-item"><span class="mono">${esc(c.fecha.slice(0, 10))}</span> · ${esc(c.tipo)}${c.campo ? ` <b>${esc(c.campo)}</b>` : ''}${c.despues ? ` → ${esc(c.despues)}` : ''}</div>`).join('')}</div>` : ''}
+      `<div class="hist-item"><span class="mono">${esc(fechaCorta(c.fecha))}</span> · ${esc(c.tipo === 'modificacion' ? 'modificación' : c.tipo.replace('_', ' '))}${c.campo ? ` <b>${esc(nombreCampo(c.campo))}</b>` : ''}${c.despues ? ` → ${esc(valorCorto(c.despues))}` : ''}</div>`).join('')}</div>` : ''}
   `;
 
   cont.querySelector('.cerrar').onclick = () => $('#modalFicha').close();
@@ -668,10 +691,10 @@ $('#btnNovedades').onclick = () => {
         <button class="nov-empresa" ${c.empresa_id ? `data-id="${c.empresa_id}"` : 'disabled'}>${esc(c.empresa)}</button>
         <div class="nov-meta">
           ${nuevo ? '<span class="nov-tag-nuevo">Nuevo</span>' : ''}
-          <span class="nov-fecha">${c.fecha.slice(0, 10)}</span>
+          <span class="nov-fecha">${esc(fechaCorta(c.fecha))}</span>
           <span class="nov-tipo ${c.tipo}">${({alta:'alta', modificacion:'modificación', baja:'baja', nuevo_rubro:'nuevo rubro'})[c.tipo] || esc(c.tipo)}</span>
         </div>
-        ${c.campo || c.despues ? `<div class="nov-detalle">${c.campo ? `<b>${esc(c.campo)}</b>: ` : ''}${c.antes ? `${esc(c.antes)} → ` : ''}${esc(c.despues || '')}</div>` : ''}
+        ${c.campo || c.despues ? `<div class="nov-detalle">${c.campo ? `<b>${esc(nombreCampo(c.campo))}</b>: ` : ''}${c.antes && valorCorto(c.antes) !== valorCorto(c.despues) ? `${esc(valorCorto(c.antes))} → ` : ''}${esc(valorCorto(c.despues))}</div>` : ''}
       </div>`;
     }).join('') : '<p style="color:var(--muted)">Sin novedades registradas todavía.</p>'}
   `;
@@ -728,7 +751,7 @@ $('#limpiar').onclick = () => {
     const c = norm(e.contacto);
     if (c) (porContacto[c] = porContacto[c] || []).push(e);
   }
-  $('#metaGenerado').textContent = DB.generado ? `actualizado ${DB.generado.slice(0, 10)}` : '';
+  $('#metaGenerado').textContent = DB.generado ? `actualizado ${fechaCorta(DB.generado)}` : '';
   renderChips();
   let vista = '';
   try { vista = localStorage.getItem('vista'); } catch (e) { /* sin storage */ }

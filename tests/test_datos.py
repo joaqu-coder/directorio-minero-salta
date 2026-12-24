@@ -109,3 +109,13 @@ def test_historial_publico_sin_datos_personales():
     paquete = json.loads((DATA / "empresas.json").read_text(encoding="utf-8"))
     privados = [c for c in paquete["cambios"] if c.get("campo") in {"contacto_nombre", "email"}]
     assert privados == []
+
+
+def test_rubros_unificados_en_el_json(export_json):
+    viejos = {"Ind. Energía", "Ind. Construcción", "Ind. Azucarera", "Ind. Minera",
+              "Ind. Metalurgica", "Ind. Metalmecanica"}
+    assert viejos & {m["rubro"] for e in export_json for m in e["membresias"]} == set()
+
+
+def test_sin_imagen_generica_de_uis_como_logo(export_json):
+    assert [e["nombre"] for e in export_json if "themes/uis/images/featured" in (e["logo"] or "")] == []

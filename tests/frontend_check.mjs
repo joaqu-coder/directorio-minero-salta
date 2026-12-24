@@ -111,6 +111,23 @@ try {
     await ctx.close();
   }
 
+  // --- 1c. Celular acostado y pantalla angosta ---
+  {
+    const ctx = await browser.newContext({ viewport: { width: 844, height: 390 }, isMobile: true, serviceWorkers: 'block' });
+    const page = await ctx.newPage();
+    await page.goto(BASE, { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('#indice button');
+    const encimadas = await page.$$eval('#indice button', bs => bs.filter((b, i) => i && b.getBoundingClientRect().top < bs[i - 1].getBoundingClientRect().bottom - 1
+      || b.getBoundingClientRect().height < 18).length);
+    check(encimadas === 0, `apaisado: letras del índice sin encimarse (${encimadas})`);
+    await page.setViewportSize({ width: 320, height: 700 });
+    const m = await page.evaluate(() => ({ rubro: document.querySelector('#rubro').getBoundingClientRect().width,
+      chips: document.querySelector('#chipsCamaras').scrollWidth - document.querySelector('#chipsCamaras').clientWidth }));
+    check(m.rubro > 200, `320px: el rubro se lee entero (${m.rubro}px)`);
+    check(m.chips <= 0, `320px: cámaras completas (exceso ${m.chips}px)`);
+    await ctx.close();
+  }
+
   // --- 2. Escape y esquemas de URL con datos hostiles ---
   const original = JSON.parse(readFileSync(join(SERVIR, 'data', 'empresas.json'), 'utf-8'));
   const base = original.empresas[0];
