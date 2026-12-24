@@ -215,18 +215,13 @@ Single-file `index.html`. Sin dependencias externas salvo Google Fonts (Roboto).
 │   └── requirements.txt
 └── .github/workflows/
     ├── scrape-semanal.yml      # cron lunes 06:00 ART (+ deploy al final)
-    └── deploy.yml              # deploy Pages en cada push a main
+    └── pages.yml               # deploy GitHub Pages en cada push a main
 ```
 
-Repo: `https://github.com/joaqu-coder/directorio-minero-salta` (privado).
-Deploy: ambos workflows omiten el deploy con un notice si falta `CLOUDFLARE_API_TOKEN`.
-Para activarlo (una sola vez, token en dash.cloudflare.com → My Profile → API Tokens → template "Edit Cloudflare Workers" o permiso `Cloudflare Pages:Edit`):
+Repo: `https://github.com/joaqu-coder/directorio-minero-salta`.
+Deploy: solo GitHub Pages (`pages.yml`). El workflow de Cloudflare se quitó el 2026-12-23: nunca llegó a publicar y fallaba en cada push.
 
-```bash
-gh secret set CLOUDFLARE_API_TOKEN --repo joaqu-coder/directorio-minero-salta
-gh secret set CLOUDFLARE_ACCOUNT_ID --repo joaqu-coder/directorio-minero-salta
-gh workflow run deploy.yml --repo joaqu-coder/directorio-minero-salta
-```
+---
 
 ## Comandos permitidos
 
